@@ -4,7 +4,7 @@ struct StartView: View {
     @EnvironmentObject var app: AppState
     @State private var powerTask: Task<Void, Never>?
 
-    // status z ESP
+    // status z esp
     @State private var espStatus: DLStatus?
     @State private var infoError: String?
     @Environment(\.scenePhase) private var scenePhase
@@ -16,7 +16,6 @@ struct StartView: View {
             DS.backgroundGradient.ignoresSafeArea()
 
             VStack(spacing: 0) {
-                // nagłówek
                 Text("Hello, \(app.userName)")
                     .font(.title2).bold()
                     .frame(maxWidth: .infinity, alignment: .center)
@@ -24,7 +23,6 @@ struct StartView: View {
 
                 Spacer()
 
-                // duży okrągły przycisk – WYŚRODKOWANY
                 GlassCircleButton(titleOn: "Turn Off", titleOff: "Turn On", isOn: $app.isOn)
 
                 Spacer(minLength: 12)
@@ -87,7 +85,7 @@ struct StartView: View {
             guard let client = DeskLightClient(ip: app.ipAddress) else { return }
             powerTask = Task {
                 do {
-                    try await client.power(newValue) // /power?on=1|0
+                    try await client.power(newValue) 
                     if newValue {
                         try? await client.rgb(
                             r: app.selectedRGB.0,

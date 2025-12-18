@@ -32,11 +32,11 @@ let aestheticPalette: [PaletteColor] = [
     .init(name: "Teal",     rgb: ( 60, 170, 170)),
 ]
 
-private let log = Logger(subsystem: "DeskLight", category: "ChooseLight")//czytelne logi
+private let log = Logger(subsystem: "DeskLight", category: "ChooseLight")
 
 struct ChooseLightView: View {
     @EnvironmentObject var app: AppState //globalny stan aplikacji
-    @State private var netTask: Task<Void,Never>? //anulowanie poprzedniego zapytania HTTP
+    @State private var netTask: Task<Void,Never>? //anulowanie poprzedniego zapytania http
     @State private var showCustom = false //arkusz custom
     @State private var customColor: Color = .white //aktualny custom
 
@@ -44,7 +44,7 @@ struct ChooseLightView: View {
 
     var body: some View {
         ZStack {
-            DS.backgroundGradient.ignoresSafeArea() //globalne tło
+            DS.backgroundGradient.ignoresSafeArea() //globalne tlo
 
             ScrollView {
                 VStack(spacing: 16) {
@@ -101,7 +101,7 @@ struct ChooseLightView: View {
         }//arkusz wyboru koloru wlasnego
         .sheet(isPresented: $showCustom) {
             CustomColorSheet(color: $customColor) {
-                // konwersja Color -> (r,g,b)
+                //konwersja na rgb
                 if let rgb = colorToRGB(customColor) {
                     select(rgb: rgb, name: "Custom")
                 }
@@ -115,7 +115,7 @@ struct ChooseLightView: View {
         app.selectedColorName = name
         app.selectedRGB = rgb
 
-        guard let client = DeskLightClient(ip: app.ipAddress) else { return }//budowanie klienta http dla aktualnego ip
+        guard let client = DeskLightClient(ip: app.ipAddress) else { return } //budowanie klienta http dla aktualnego ip
         netTask?.cancel() //anulowanie starych zadan
         netTask = Task { //start nowego zadania
             do {
@@ -156,7 +156,7 @@ private struct CustomColorSheet: View {
                 .frame(height: 64)
                 .padding(.horizontal, 16)
 
-                // systemowy wybór koloru
+                //system wyboru kolorow
                 ColorPicker("Pick a color", selection: $color, supportsOpacity: false)
                     .padding(.horizontal, 16)
                     .padding(.top, 8)

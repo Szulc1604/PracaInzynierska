@@ -106,7 +106,6 @@ struct ConfigurationView: View {
                                         in: 5...240,
                                         step: 5)
                                 .onChange(of: remAfterMin) { _ in
-                                    // debounce 0.4 s
                                     pendingPushTask?.cancel()
                                     pendingPushTask = Task { [remAfterMin] in
                                         try? await Task.sleep(nanoseconds: 400_000_000)
@@ -131,7 +130,7 @@ struct ConfigurationView: View {
                         }
                     }
                     .padding(.horizontal, 16)
-                    .task { await pullReminder() } // pobierz konfigurację z ESP przy wejściu
+                    .task { await pullReminder() } //pobierz konfiguracje z esp przy wejsciu
 
                     LocalCard {
                         HStack(spacing: 12) {
@@ -189,7 +188,6 @@ struct ConfigurationView: View {
             remError = "Invalid IP"; return
         }
         do {
-            // oczekujemy, że /reminder zwraca {enabled, first_min, repeat_min}
             let r = try await client.reminder()
             remEnabled  = r.enabled
             remAfterMin = max(5, min(240, r.first_min))
@@ -205,7 +203,6 @@ struct ConfigurationView: View {
             remError = "Invalid IP"; return
         }
         do {
-            // API z Twojego klienta: setReminder(enabled:afterMin:gapMin:breakResetSec:)
             try await client.setReminder(
                 enabled: remEnabled,
                 afterMin: remAfterMin,
@@ -263,7 +260,7 @@ private struct AddEditRuleSheet: View {
     @State private var name: String = ""
     @State private var start: Date = Date()
     @State private var end: Date = Date()
-    @State private var color: RGBColor = .init(r: 231, g: 60, b: 128) // Rose
+    @State private var color: RGBColor = .init(r: 231, g: 60, b: 128) 
 
     private var editing: Bool { ruleToEdit != nil }
 

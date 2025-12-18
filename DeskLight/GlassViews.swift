@@ -1,10 +1,9 @@
 import SwiftUI
 
-// LiquidGlass zgodny z hig
-struct GlassCard<Content: View>: View {              //generyczny widok
+struct GlassCard<Content: View>: View { //generyczny widok
     let content: Content
-    init(@ViewBuilder content: () -> Content) { self.content = content() } //inicjalizator pozwalajacy pisac GlassCard
-    //domyslny liquid glass (zgodnie z HIG i najnowszym iOS)
+    init(@ViewBuilder content: () -> Content) { self.content = content() } //inicjalizator pozwalajacy pisac glasscard
+    //domyslny liquid glass (zgodnie z hig i najnowszym ios)
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous)
@@ -23,8 +22,8 @@ struct GlassCard<Content: View>: View {              //generyczny widok
 
 
 struct GlassCircleButton: View {
-    let titleOn: String                              // tekst gdy on
-    let titleOff: String                             // tekst gdy off
+    let titleOn: String //tekst gdy on
+    let titleOff: String //tekst gdy off
     @Binding var isOn: Bool
 
     var body: some View {
@@ -33,25 +32,25 @@ struct GlassCircleButton: View {
                 isOn.toggle()
             }
         } label: {
-            ZStack {                                 // 3 warstwy
+            ZStack { //3 warstwy
 
                 Circle()
-                    .fill(.ultraThinMaterial)        // szklane wypelnienie
-                    .frame(width: 280, height: 280)  // rozmiar kola
+                    .fill(.ultraThinMaterial) //szklane wypelnienie
+                    .frame(width: 280, height: 280) //rozmiar kola
                     .overlay(
                         Circle().strokeBorder(Color.white.opacity(0.35), lineWidth: 1)
-                            .blendMode(.overlay)     // subtelny obrys
+                            .blendMode(.overlay) //obrys
                     )
                     .shadow(color: .black.opacity(0.2), radius: 16, x: 0, y: 10) //cien wiekszy niz karta
 
-                // kolorowy ring
+                //kolorowy ring
                 Circle()
                     .stroke(
                         AngularGradient(
                             gradient: Gradient(colors: [.dlPink, .dlSand, .dlOlive, .dlGreen, .dlPink]),
-                            center: .center           // gradient pierscienia
+                            center: .center //gradient pierscienia
                         ),
-                        lineWidth: isOn ? 8 : 4      // grubosc w zaleznosci od stanu
+                        lineWidth: isOn ? 8 : 4 //grubosc w zaleznosci od stanu
                     )
                     .frame(width: 280, height: 280)
                     .opacity(0.8)
@@ -62,7 +61,7 @@ struct GlassCircleButton: View {
                         //ikona z sf symbols
 
                     Text(isOn ? titleOn : titleOff)
-                        .font(.system(.title3, design: .rounded)).bold() //czytelny podpis (zgodny z HIG)
+                        .font(.system(.title3, design: .rounded)).bold() //czytelny podpis (zgodny z hig)
                 }
                 .foregroundStyle(.primary)
             }

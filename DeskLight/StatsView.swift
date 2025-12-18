@@ -24,7 +24,7 @@ struct StatsView: View {
             DS.backgroundGradient.ignoresSafeArea()
             VStack(spacing: DS.Spacing.m) {
 
-                // Pasek wyboru tygodnia
+                //wybor tygodnia
                 GlassCard {
                     HStack {
                         Button {
@@ -72,7 +72,7 @@ struct StatsView: View {
                 }
                 .padding(.horizontal, DS.Spacing.m)
 
-                //Podsumowanie
+                //podsumowanie
                 HStack {
                     Text(String(format: "Total: %.1f min (%.0f s)", Double(totalSec)/60.0, Double(totalSec)))
                     Spacer()
@@ -136,7 +136,7 @@ struct StatsView: View {
                 if let cached = StatsCache.load(weekId: reqWeekId) {
                     self.week = cached.week
                     self.totalSec = cached.totalSec
-                    self.errorText = "Offline. Pokazuję ostatnio zapisane dane."
+                    self.errorText = "Offline."
                 } else {
                     self.errorText = "Failed to fetch stats. Check Wi-Fi (DeskLight) and IP."
                     self.week = []

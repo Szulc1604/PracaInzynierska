@@ -105,7 +105,7 @@ extension DeskLightClient {
         for (i, r) in rules.prefix(8).enumerated() {
             let s = r.range.startMinutes
             var e = r.range.endMinutes
-            if e == 0 { e = 1440 } // 24:00
+            if e == 0 { e = 1440 } 
             q["\(i)s"] = "\(max(0, min(1439, s)))"
             q["\(i)e"] = "\(max(1, min(1440, e)))"
             q["\(i)r"] = "\(r.color.r)"

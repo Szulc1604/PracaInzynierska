@@ -50,47 +50,39 @@ enum NotificationManager {
     }
 
     private static func fetchLastWeekAverage(ip: String) async -> (Double, String)? {
-        // Kalendarz ISO – tydzień zaczyna się w poniedziałek
         var cal = Calendar(identifier: .iso8601)
         cal.timeZone = .current
 
         let now = Date()
-        // Początek bieżącego tygodnia i poprzedni tydzień
         guard let startThisWeek = cal.dateInterval(of: .weekOfYear, for: now)?.start,
               let lastWeekStart  = cal.date(byAdding: .weekOfYear, value: -1, to: startThisWeek)
         else { return nil }
 
-        // Id tygodnia ISO: YYYYWW
         let y = cal.component(.yearForWeekOfYear, from: lastWeekStart)
         let w = cal.component(.weekOfYear,       from: lastWeekStart)
         let weekId = y*100 + w
         let weekTitle = "Tydzień \(y)-W\(String(format: "%02d", w))"
 
-        // 1) Najpierw próbujemy dociągnąć dane z ESP
         if let url = URL(string: "http://\(ip)/stats?week=\(weekId)") {
             do {
                 let (data, resp) = try await URLSession.shared.data(from: url)
                 if let http = resp as? HTTPURLResponse, (200..<300).contains(http.statusCode) {
                     let stats = try JSONDecoder().decode(DLWeekStats.self, from: data)
 
-                    // zapisujemy do lokalnego cache
                     StatsCache.save(weekId: weekId, stats: stats)
 
                     let avgMin = Double(stats.totalSec) / 60.0 / 7.0
                     return (avgMin, weekTitle)
                 }
             } catch {
-                // błąd sieci – przechodzimy do cache
             }
         }
 
-        // 2) Fallback: jeśli nie ma sieci, spróbuj użyć ostatnio zapisanych danych
         if let cached = StatsCache.load(weekId: weekId) {
             let avgMin = Double(cached.totalSec) / 60.0 / 7.0
             return (avgMin, weekTitle)
         }
 
-        // 3) Brak danych – ani z sieci, ani z cache
         return nil
     }
 

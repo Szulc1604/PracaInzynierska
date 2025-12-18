@@ -5,13 +5,12 @@ struct MainView: View {
     @EnvironmentObject var app: AppState
     @State private var brightnessTask: Task<Void, Never>? = nil
 
-    // UI 0–100%  <->  AppState 0–255 (ESP)
     private var brightnessPercent: Binding<Double> {
         Binding<Double>(
-            get: { app.brightness / 2.55 },                 // 255 -> 100%
+            get: { app.brightness / 2.55 },
             set: { pct in
                 let clamped = min(100, max(0, pct))
-                let v255 = Int((clamped * 2.55).rounded())  // 0–100 -> 0–255
+                let v255 = Int((clamped * 2.55).rounded())
                 app.brightness = Double(v255)
                 sendBrightness(v255)
             }
@@ -133,7 +132,7 @@ struct MainView: View {
         brightnessTask?.cancel()
         guard let client = DeskLightClient(ip: app.ipAddress) else { return }
         brightnessTask = Task {
-            try? await Task.sleep(nanoseconds: 120_000_000) // 120 ms debounce
+            try? await Task.sleep(nanoseconds: 120_000_000) //120 ms debounce
             do { try await client.brightness(value) }
             catch { print("brightness failed: \(error.localizedDescription)") }
         }
